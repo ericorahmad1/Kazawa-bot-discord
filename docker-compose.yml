@@ -1,5 +1,5 @@
 # "Production" on this machine: docker compose up -d --build
-# Development runs outside Docker with `pnpm dev` (SPEC §3, §14, in the eric-bot repository).
+# Development runs outside Docker with `pnpm dev` (SPEC §3, §14).
 name: kazawa-bot
 
 services:

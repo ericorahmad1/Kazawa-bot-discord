@@ -48,10 +48,10 @@ variables are missing is simply switched off.
 - No secrets, tokens, server IDs or user IDs in code, tests or examples.
 - Replies keep mentions off (the default) unless a ping is the point.
 - User-facing text is in Indonesian; code, comments and docs are in English
-  (except `docs/USER_GUIDE.md`, and SPEC in the eric-bot repository).
+  (except `docs/USER_GUIDE.md` and `docs/SPEC.md`).
 - New behaviour has tests; external APIs are mocked.
 
 ## Using Claude Code
 
-`CLAUDE.md` gives Claude the same rules. A good prompt template lives in
-`docs/MASTER_PROMPT.md` of the eric-bot repository (https://github.com/ericorahmad1/eric-bot-discord/blob/main/docs/MASTER_PROMPT.md).
+`CLAUDE.md` gives Claude the same rules. Prompt templates live in
+[docs/MASTER_PROMPT.md](docs/MASTER_PROMPT.md).
