@@ -18,8 +18,9 @@ export const botConfig = defineBotConfig({
   // Public community: only metadata of deleted/edited messages, kept 30 days.
   // Admins can store message text per server with /audit isi.
   audit: { retentionDays: 30, storeMessageContent: false },
-  // Music limits (SPEC §4). DJ role / vote-skip arrive with BotConfig.music in K1.
-  music: { maxTrackMinutes: 15, maxPerUser: 10 },
+  // Music limits (SPEC §4). /skip and /stop: mods, the DJ role and the song's
+  // requester at once; others vote, a majority of listeners passes (SPEC §10).
+  music: { maxTrackMinutes: 15, maxPerUser: 10, skipRule: 'dj-vote' },
   // No AI in Kazawa Bot (SPEC rev 5.26): the ai module is not registered in src/index.ts.
   // As a second guard, the only allowed mode is off, so registering it by mistake
   // still answers nothing and stores nothing.

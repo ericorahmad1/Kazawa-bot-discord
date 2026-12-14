@@ -232,9 +232,16 @@ Setiap lagu yang mulai diputar muncul dengan tombol **⏸️ Jeda**, **⏭️ Le
 **⏹️ Stop**, dan **🔁 Ulang**.
 
 Aturan:
-- Yang bisa mengatur musik (lewati, stop, jeda, volume, dan seterusnya) adalah
+- Yang bisa mengatur musik (jeda, volume, ulang, acak, hapus lagu) adalah
   **siapa saja yang ada di voice channel yang sama dengan bot**. `/queue` dan
   `/nowplaying` bisa dipakai semua orang.
+- **Lewati dan stop** (`/skip`, `/stop`, tombol ⏭️ ⏹️) langsung jalan untuk
+  **moderator**, **role DJ** (atur dengan `/setup role dj:@Role`), dan **orang
+  yang meminta lagu itu**. Member lain memberi **vote**: lagu dilewati (atau
+  musik dihentikan) setelah **lebih dari setengah** pendengar di voice channel
+  bot setuju, misalnya 2 dari 3 orang atau 3 dari 4 orang. Kalau pendengarnya
+  hanya 1–2 orang, siapa saja bisa langsung lewati dan stop. Vote berlaku
+  untuk lagu yang sedang diputar saja, dan hilang saat lagunya berganti.
 - Antrean maksimal **100 lagu**, dan setiap orang maksimal **10 lagu** di antrean.
 - Lagu lebih dari **15 menit** dan **siaran live** tidak bisa diputar.
 - Link playlist menambahkan maksimal **50 lagu pertama**.
