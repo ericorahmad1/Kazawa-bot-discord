@@ -74,8 +74,8 @@ first, then [docs/ADDING_A_MODULE.md](docs/ADDING_A_MODULE.md).
 ## Roadmap
 
 K1 bootstrap from Eric Bot's shared code → K2 streaming (TikTok, YouTube) → K3
-hardening (both bots running together). The full plan for both bots, in
-Indonesian, is in the eric-bot repository: [SPEC.md](https://github.com/ericorahmad1/eric-bot-discord/blob/main/docs/SPEC.md).
+hardening (both bots running together). The full plan, in Indonesian, is
+[docs/SPEC.md](docs/SPEC.md). Eric Bot keeps its own plan in the eric-bot repository.
 
 ## Contributing
 
