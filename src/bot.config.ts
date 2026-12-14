@@ -9,6 +9,9 @@ import { defineBotConfig } from '#core';
 export const botConfig = defineBotConfig({
   id: 'kazawa-bot',
   displayName: 'Kazawa Bot',
+  // Shown by /about (SPEC §4).
+  about:
+    "Kazawa Bot adalah asisten komunitas serbaguna yang dirancang untuk menjaga ritme server tetap aktif, teratur, dan responsif. Berawal dari ekosistem [KZF] Kazawa's Family, Kazawa kini hadir untuk membantu server mana pun mengelola moderasi, utilitas harian, dan interaksi anggota tanpa konfigurasi yang rumit.",
   // May stay in any server it is invited to (Public Bot is off in the Developer Portal).
   autoLeaveUnlistedGuilds: false,
   // Prefix commands are on by default; admins may switch them off per server.

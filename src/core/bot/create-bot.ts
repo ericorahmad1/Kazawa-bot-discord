@@ -83,6 +83,7 @@ export async function createBot(options: CreateBotOptions): Promise<BotHandle> {
   };
   const core = createCoreModule(options.modules, getRuntime, {
     allowPrefixToggle: config.prefix.allowToggle,
+    about: config.about !== null,
   });
   const registry = new ModuleRegistry([core, ...options.modules], source);
   for (const module of registry.modules) {

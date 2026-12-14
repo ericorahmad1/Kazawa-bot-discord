@@ -16,7 +16,7 @@ there.
 
 | Module | What it does | Phase |
 |---|---|---|
-| `core` | `/help`, `/menu`, `/status`, `/ping`, `/setup`; replies to mentions with a greeting | ✅ E1 |
+| `core` | `/help`, `/menu`, `/status`, `/ping`, `/about`, `/setup`; replies to mentions with a greeting | ✅ E1 |
 | `moderation`, `management`, `audit`, `welcome`, `reactionroles` | Server management | ✅ E2 |
 | `music` | Music from YouTube, YouTube Music, SoundCloud (`/play`, queue, player buttons) with yt-dlp + ffmpeg, continues after restarts; 24/7 voice presence (`/join`, `/leave`) | ✅ E3 |
 | `ai` | Not used in Kazawa Bot: the shared module is left out on purpose (misuse, API usage) | — |

@@ -16,6 +16,11 @@ export interface BotConfig {
   /** Accent color for embeds. */
   embedColor: number;
   /**
+   * Text shown by `/about` (a few sentences on what the bot is). null = the
+   * bot has no `/about` command.
+   */
+  about: string | null;
+  /**
    * Leave any guild that is not listed in ALLOWED_GUILD_IDS (the dev guild is
    * always allowed). Only the production process acts on this.
    */
@@ -152,6 +157,7 @@ export function defineBotConfig(input: BotConfigInput): BotConfig {
     id: input.id,
     displayName: input.displayName,
     embedColor: input.embedColor ?? 0x5865f2,
+    about: input.about ?? null,
     autoLeaveUnlistedGuilds: input.autoLeaveUnlistedGuilds ?? false,
     prefix: { default: '!', allowToggle: true, ...input.prefix },
     access: { trustDiscordPermissions: true, ...input.access },
