@@ -4,7 +4,7 @@
 >
 > Nomor bagian (§1–§19) **sengaja sama** dengan SPEC Eric, karena kode bersama (identik di kedua repo) menulis rujukan seperti "SPEC §4" atau "SPEC §17.4" di komentarnya. Rujukan itu berlaku untuk SPEC repo tempat kode itu dibaca.
 >
-> Revisi 1 · 2026-12-13 — dipisah dari SPEC gabungan di eric-bot (sampai rev 5.24, plus keputusan "tanpa AI"). Riwayat di §19.
+> Revisi 2 · 2026-12-14 — DJ role / vote-skip disetujui (§10). Revisi 1 · 2026-12-13 — dipisah dari SPEC gabungan di eric-bot (sampai rev 5.24, plus keputusan "tanpa AI"). Riwayat di §19.
 
 ---
 
@@ -196,8 +196,11 @@ Sama dengan kode bersama (tanpa Lavalink; `@discordjs/voice` + yt-dlp + ffmpeg; 
 
 Khusus Kazawa:
 - Batas lagu §4 (15 menit, 10 lagu/member).
-- **K1: DJ role / vote-skip (usulan, disetujui owner sebelum coding).** `/skip` dan `/stop` (serta tombol ⏭️⏹️): langsung untuk DJ role (`/setup role dj`), mod ke atas, dan peminta lagu yang sedang diputar; selain itu menjadi **vote**, lolos bila lebih dari setengah pendengar manusia di voice channel bot setuju. Bila pendengar ≤ 2, siapa saja di voice channel bot boleh langsung skip. Detail tombol vote dan batas waktu vote ikut diputuskan saat itu.
-- Diterapkan sebagai field baru `BotConfig.music` dengan default yang mempertahankan perilaku Eric (skip terbuka), lalu disinkronkan ke eric-bot (§17.5).
+- **K1: DJ role / vote-skip (disetujui owner 2026-12-14, rev 2).** `/skip` dan `/stop` (serta tombol ⏭️⏹️) langsung jalan untuk DJ role (`/setup role dj`), mod ke atas, dan peminta lagu yang sedang diputar. Selain itu menjadi **vote**, lolos bila lebih dari setengah pendengar manusia di voice channel bot setuju (3 → 2, 4 → 3, 5 → 3). Bila pendengar ≤ 2, siapa saja di voice channel bot boleh langsung skip/stop.
+  - **Cara vote:** tanpa tombol baru. `/skip` atau ⏭️ (dan `/stop` atau ⏹️) dari member biasa dihitung sebagai satu suara; bot menjawab di channel "🗳️ … **1/2** suara". Vote kedua dari orang yang sama dijawab privat ("suaramu sudah dihitung"). Vote skip dan vote stop dihitung terpisah.
+  - **Batas waktu vote:** tidak ada timer. Vote berlaku untuk lagu yang sedang diputar dan hilang saat lagu berganti; suara orang yang sudah keluar dari voice channel tidak dihitung lagi. Vote hanya disimpan di memori (hilang saat restart).
+  - Kontrol lain (`/pause`, `/resume`, `/volume`, `/loop`, `/shuffle`, `/remove`, tombol ⏯️🔁) tetap untuk siapa saja di voice channel bot.
+- Diterapkan sebagai `BotConfig.music.skipRule`: `open` (default, perilaku Eric: siapa saja langsung) atau `dj-vote` (Kazawa). Kode bersama v0.19.0, disinkronkan ke eric-bot tanpa mengubah perilaku Eric (§17.5).
 
 ⚠️ Memutar dari YouTube melanggar ToS YouTube; risikonya rendah untuk komunitas kecil. Bila YouTube meminta login: perbarui yt-dlp → PO token → cookies akun Google cadangan.
 
@@ -355,3 +358,4 @@ Child logger per modul `{ bot, module, guildId }`; error boundary per command/ev
 | Rev | Tanggal | Perubahan | Alasan |
 |---|---|---|---|
 | 1 | 2026-12-13 | SPEC Kazawa dipisah dari SPEC gabungan di eric-bot. Nomor bagian sama dengan SPEC Eric. Isi: profil & perilaku Kazawa, tanpa AI (D5), streaming TikTok/YouTube menunggu K2, rincian K1 (termasuk DJ/vote-skip dan QA #12), aturan pembagian SPEC (§17.5). | Permintaan owner: "buat file requirement tersendiri supaya perubahan hanya sesuai dengan scope masing-masing" |
+| 2 | 2026-12-14 | DJ role / vote-skip disetujui (§10): DJ/mod/peminta lagu langsung, member lain vote mayoritas pendengar, ≤ 2 pendengar langsung; vote lewat `/skip`/`/stop` dan tombol yang sudah ada, berlaku per lagu tanpa timer; `BotConfig.music.skipRule` (kode bersama v0.19.0). | Owner menyetujui usulan §10 ("oke setuju") |
