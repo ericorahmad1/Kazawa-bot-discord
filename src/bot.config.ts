@@ -20,17 +20,10 @@ export const botConfig = defineBotConfig({
   audit: { retentionDays: 30, storeMessageContent: false },
   // Music limits (SPEC §4). DJ role / vote-skip arrive with BotConfig.music in K1.
   music: { maxTrackMinutes: 15, maxPerUser: 10 },
-  // AI per server: off, stateless (default, nothing stored) or short (10 turns, 24 hours).
-  // persistent is not allowed in Kazawa Bot (CLAUDE.md rule 8).
-  ai: {
-    allowedModes: ['off', 'stateless', 'short'],
-    defaultMode: 'stateless',
-    cooldownMs: { stateless: 30_000, short: 10_000 },
-    dailyUserLimit: 20,
-    dailyGuildLimit: 300,
-    summaryAccess: 'mod',
-    summaryMaxMessages: 50,
-  },
+  // No AI in Kazawa Bot (SPEC rev 5.26): the ai module is not registered in src/index.ts.
+  // As a second guard, the only allowed mode is off, so registering it by mistake
+  // still answers nothing and stores nothing.
+  ai: { allowedModes: ['off'], defaultMode: 'off' },
   // Everyone, owners included, is addressed by display name; the bot calls itself "saya".
   persona: {
     ownerTitle: null,

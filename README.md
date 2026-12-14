@@ -19,7 +19,7 @@ there.
 | `core` | `/help`, `/menu`, `/status`, `/ping`, `/setup`; replies to mentions with a greeting | ✅ E1 |
 | `moderation`, `management`, `audit`, `welcome`, `reactionroles` | Server management | ✅ E2 |
 | `music` | Music from YouTube, YouTube Music, SoundCloud (`/play`, queue, player buttons) with yt-dlp + ffmpeg, continues after restarts; 24/7 voice presence (`/join`, `/leave`) | ✅ E3 |
-| `ai` | `/ask`, `@bot` questions and replies, `/summary` (mods), `/forget`; nothing stored by default (Gemini) | ✅ E4 |
+| `ai` | Not used in Kazawa Bot: the shared module is left out on purpose (misuse, API usage) | — |
 | `reminders` | `/remind`, `/reminders`: personal reminders, delivered in the channel (or by DM) | ✅ E5 |
 | `voicetracker` | `/voicetime`: how long members spend in voice (180 days, AFK channel excluded) | ✅ E5 |
 | `tempvoice` | Join to Create: a hub voice channel makes a channel per member, deleted when empty (`/vc`, `/tempvoice`) | ✅ E5 |
