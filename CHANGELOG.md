@@ -5,6 +5,14 @@ to code shared with Eric Bot (version in `shared.lock`).
 
 ## [Unreleased]
 
+### Shared (v0.19.0)
+- music: DJ role / vote-skip (SPEC §10). New `BotConfig.music.skipRule`:
+  `open` (default, unchanged behaviour) or `dj-vote`. With `dj-vote`, `/skip`,
+  `/stop`, ⏭️ and ⏹️ act at once for mods, the DJ role and the track's
+  requester, or when 2 or fewer people listen; anyone else adds a vote that
+  passes when more than half of the human listeners agree. Votes are per
+  track and kept in memory.
+
 ### Shared (v0.18.0)
 - Bootstrapped from Eric Bot's shared code v0.18.0 (phase K1): framework,
   all shared modules, templates, lint rules and scripts. Earlier shared
@@ -17,5 +25,6 @@ to code shared with Eric Bot (version in `shared.lock`).
   minutes per track and 10 tracks per member, AI `stateless` by default
   (`off`/`short` allowed, `persistent` not), 20 questions per member and 300
   per server per day, `/summary` for mods (50 messages), calls itself "saya".
+- Music uses `skipRule: 'dj-vote'` (DJ role / vote-skip).
 - README, CLAUDE.md, OPERATIONS and USER_GUIDE for Kazawa; Docker project
   `kazawa-bot` (volume `kazawa-bot_bot-data`).
