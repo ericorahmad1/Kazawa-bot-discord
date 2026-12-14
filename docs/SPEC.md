@@ -4,7 +4,7 @@
 >
 > Nomor bagian (§1–§19) **sengaja sama** dengan SPEC Eric, karena kode bersama (identik di kedua repo) menulis rujukan seperti "SPEC §4" atau "SPEC §17.4" di komentarnya. Rujukan itu berlaku untuk SPEC repo tempat kode itu dibaca.
 >
-> Revisi 2 · 2026-12-14 — DJ role / vote-skip disetujui (§10). Revisi 1 · 2026-12-13 — dipisah dari SPEC gabungan di eric-bot (sampai rev 5.24, plus keputusan "tanpa AI"). Riwayat di §19.
+> Revisi 3 · 2026-12-14 — perintah `/about` (§4, §5). Revisi 2 · 2026-12-14 — DJ role / vote-skip disetujui (§10). Revisi 1 · 2026-12-13 — dipisah dari SPEC gabungan di eric-bot (sampai rev 5.24, plus keputusan "tanpa AI"). Riwayat di §19.
 
 ---
 
@@ -74,6 +74,7 @@ Semua nilai ini ada di `src/bot.config.ts` (default per guild; yang bisa diubah 
 | Bot menyebut dirinya | **"saya"** | `persona.selfReference` |
 | Balas mention | `@Bot help` menjalankan perintah; `@Bot` (dengan atau tanpa teks) dibalas sapaan sesuai waktu (WIB) | Tanpa AI, teks bebas tidak dijawab |
 | Zona waktu | Asia/Jakarta | Bisa diubah per server |
+| `/about` | Teks perkenalan Kazawa Bot (komunitas serbaguna, berawal dari [KZF] Kazawa's Family), versi, dan lama aktif | `about` di `bot.config.ts`; tanpa nilai, `/about` tidak ada |
 
 **Nama bot** diambil dari `displayName` (`Kazawa Bot`) dan bisa diganti kapan saja; `id` (`kazawa-bot`) tetap.
 
@@ -83,7 +84,7 @@ Semua nilai ini ada di `src/bot.config.ts` (default per guild; yang bisa diubah 
 
 | Modul | Fitur | Status di Kazawa |
 |---|---|---|
-| `core` | `/menu`, `/help`, `/status`, `/ping`, `/setup` | ✔ |
+| `core` | `/menu`, `/help`, `/status`, `/ping`, `/about`, `/setup` | ✔ |
 | `moderation` | `/warn`, `/warnings`, `/timeout`, `/kick`, `/ban`, `/purge` | ✔ |
 | `management` | `/role`, `/channel lock/unlock`, `/slowmode`, `/announce` | ✔ |
 | `audit` | Log kejadian server | ✔ (metadata saja) |
@@ -359,3 +360,4 @@ Child logger per modul `{ bot, module, guildId }`; error boundary per command/ev
 |---|---|---|---|
 | 1 | 2026-12-13 | SPEC Kazawa dipisah dari SPEC gabungan di eric-bot. Nomor bagian sama dengan SPEC Eric. Isi: profil & perilaku Kazawa, tanpa AI (D5), streaming TikTok/YouTube menunggu K2, rincian K1 (termasuk DJ/vote-skip dan QA #12), aturan pembagian SPEC (§17.5). | Permintaan owner: "buat file requirement tersendiri supaya perubahan hanya sesuai dengan scope masing-masing" |
 | 2 | 2026-12-14 | DJ role / vote-skip disetujui (§10): DJ/mod/peminta lagu langsung, member lain vote mayoritas pendengar, ≤ 2 pendengar langsung; vote lewat `/skip`/`/stop` dan tombol yang sudah ada, berlaku per lagu tanpa timer; `BotConfig.music.skipRule` (kode bersama v0.19.0). | Owner menyetujui usulan §10 ("oke setuju") |
+| 3 | 2026-12-14 | Perintah `/about` (alias `!tentang`) di modul `core`: menampilkan teks perkenalan Kazawa Bot, versi, dan lama aktif (§4, §5). Teksnya field baru `BotConfig.about` (kode bersama v0.20.0; default `null` = perintah tidak didaftarkan, jadi Eric Bot tidak berubah). | Permintaan owner: tambahkan info bot lewat perintah seperti `/about` |

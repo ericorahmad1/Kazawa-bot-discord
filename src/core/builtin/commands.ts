@@ -120,6 +120,29 @@ export function createMenu(getRuntime: RuntimeProvider): {
   return { command, component };
 }
 
+export function createAbout(getRuntime: RuntimeProvider): BotCommand {
+  return defineCommand({
+    name: 'about',
+    description: 'Tentang bot ini',
+    aliases: ['tentang'],
+    async execute(ctx) {
+      const runtime = getRuntime();
+      const { about, displayName } = ctx.botConfig;
+      const embed = infoEmbed(ctx.botConfig, `Tentang ${displayName}`, about ?? undefined)
+        .addFields(
+          { name: 'Versi', value: `v${runtime.version}`, inline: true },
+          {
+            name: 'Aktif sejak',
+            value: formatDuration(Date.now() - runtime.startedAt),
+            inline: true,
+          },
+        )
+        .setFooter({ text: 'Ketik /help untuk melihat perintah yang bisa kamu pakai.' });
+      await ctx.reply({ embeds: [embed] });
+    },
+  });
+}
+
 function missingPermissions(me: GuildMember | null, required: bigint): string[] {
   if (!me) return [];
   const missing = new PermissionsBitField(required).remove(me.permissions);

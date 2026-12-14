@@ -1,17 +1,25 @@
 import { PermissionFlagsBits } from 'discord.js';
 import { defineModule } from '../module/define.js';
 import type { ModuleDefinition } from '../module/types.js';
-import { createHelp, createMenu, createPing, createSetup, createStatus } from './commands.js';
+import {
+  createAbout,
+  createHelp,
+  createMenu,
+  createPing,
+  createSetup,
+  createStatus,
+} from './commands.js';
 import type { RuntimeProvider } from './runtime.js';
 
 /**
- * The framework's own module: /ping /help /menu /status /setup. Always on.
+ * The framework's own module: /ping /help /menu /status /setup, plus /about
+ * when `BotConfig.about` is set. Always on.
  * Built per bot because /setup lists the bot's switchable modules.
  */
 export function createCoreModule(
   featureModules: readonly ModuleDefinition[],
   getRuntime: RuntimeProvider,
-  options: { allowPrefixToggle: boolean },
+  options: { allowPrefixToggle: boolean; about?: boolean },
 ): ModuleDefinition {
   const toggleable = featureModules.filter((module) => !module.alwaysEnabled);
   const menu = createMenu(getRuntime);
@@ -34,6 +42,7 @@ export function createCoreModule(
       createHelp(getRuntime),
       menu.command,
       createStatus(getRuntime),
+      ...(options.about ? [createAbout(getRuntime)] : []),
       createSetup(toggleable, getRuntime, options.allowPrefixToggle),
     ],
     components: [menu.component],

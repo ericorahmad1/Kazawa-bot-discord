@@ -40,6 +40,7 @@ tampilannya.
 | `/menu` | Ringkasan fitur, pilih salah satu untuk melihat perintahnya |
 | `/status` | Status bot dan fitur di server ini |
 | `/ping` | Cek bot aktif dan latensinya |
+| `/about` atau `!tentang` | Tentang Kazawa Bot, versinya, dan sudah berapa lama aktif |
 
 ## Untuk admin
 
