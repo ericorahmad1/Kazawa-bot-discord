@@ -1,7 +1,7 @@
 # Adding a module
 
 The same steps work by hand or with Claude Code (prompt template in
-`docs/MASTER_PROMPT.md` of the [eric-bot repository](https://github.com/ericorahmad1/eric-bot-discord/blob/main/docs/MASTER_PROMPT.md)).
+[docs/MASTER_PROMPT.md](MASTER_PROMPT.md)).
 
 ## 1. Scope first
 
@@ -30,7 +30,7 @@ repository, settings, migration and tests.
 5. **Events / jobs / components** if needed. Jobs check `ctx.handlesGuild()`.
 6. **Settings**: zod schema with defaults; read with `ctx.module.settings<T>(guildId)`.
 7. **Env** (third-party keys): add `env: z.object({...})` to `defineModule`,
-   document it in `.env.example` and SPEC §12 (eric-bot repository).
+   document it in `.env.example` and SPEC §12.
 
 ## 4. Register
 

@@ -94,33 +94,11 @@ The `webhooks` module stays off until `WEBHOOK_SIGNING_SECRET` is in `.env`.
 3. Restart the bot, then in Discord: `/trigger tambah nama url`, and
    `/trigger kirim nama` to test.
 
-### AI (Gemini API key)
+### AI
 
-The `ai` module stays off until `GEMINI_API_KEY` is in `.env` (`/status`
-shows why). To get a key:
-
-1. Open <https://aistudio.google.com> and sign in with a Google account.
-2. *Get API key* → *Create API key*, in a new or existing project.
-3. Put it in `.env` (never in code or chat):
-
-   ```
-   GEMINI_API_KEY=...
-   # optional; models tried in order (this is the default):
-   GEMINI_MODEL=gemini-3.6-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite
-   ```
-
-   When a model is busy, down or slower than 15 seconds, the bot asks the
-   next one and skips the failed one for 2 minutes (log line
-   `Gemini model failed, trying the next one`). On the free tier the newest
-   model (`gemini-3.8-flash`, 2026-12-11) timed out every time, so it is not
-   in the default list.
-
-4. Restart the bot (`pnpm dev`, or `docker compose up -d` for Docker).
-
-Without billing the key is on the **free tier**: Google may use the content to
-improve its products, and the rate limits are low. Enabling billing on the
-project (Google Cloud Billing) switches it to the paid tier; set a budget alert
-there if you do. Both bots can share one key, but they then share its limits.
+Kazawa Bot has no AI (SPEC rev 5.26): the shared `ai` module is not
+registered in `src/index.ts`, and `bot.config.ts` only allows the mode `off`.
+Do not put a `GEMINI_API_KEY` in Kazawa's `.env`.
 
 ## 5. Run "production" with Docker
 
@@ -275,7 +253,4 @@ one hour), stop the bot with `docker compose down`, wait, then
 | Bot offline after the PC restarted | Sign in to Windows; Docker Desktop starts only then (§5). Then `docker compose ps` |
 | `uncaught exception` in the logs | The bot crashed and Docker restarted it. The line names the cause; report it (with the lines around it) as a bug |
 | `/play`: "YouTube sedang meminta login" | YouTube blocks the bot's IP for a while. Rebuild for the newest yt-dlp (§7); SoundCloud (`/play sc …`) keeps working. If it lasts, see SPEC §10 (PO token, cookies of a spare Google account) |
-| AI: "API key atau model Gemini salah" | `GEMINI_API_KEY` is wrong or revoked, or `GEMINI_MODEL` names a model that no longer exists. Check the log line `AI answer failed`, fix `.env`, restart |
-| AI: "kebanyakan pertanyaan (batas Gemini tercapai)" | Every model in `GEMINI_MODEL` hit the key's rate limit or daily quota (free tier). It recovers by itself; members' own quotas are not reduced. Adding another model to the list helps |
-| AI: "tidak bisa menghubungi Gemini" | Every model in `GEMINI_MODEL` was down or too slow. Check the `Gemini model failed` log lines; with a single model in `.env`, list several |
 | Music: `track failed` / `music process stopped with an error` in the logs | The log line has yt-dlp's or ffmpeg's message. One track failing is normal (deleted/private video); all failing usually means yt-dlp is outdated |

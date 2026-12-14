@@ -2,11 +2,12 @@
 
 Kazawa Bot: a Discord bot for the [KZF] Kazawa Family community (discord.js 14,
 TypeScript strict, Node 24, SQLite via better-sqlite3). It shares its framework
-and modules with its sister bot Eric Bot. The plan for both bots is `docs/SPEC.md`
-in the **eric-bot repository** (Indonesian; locally `../eric-bot/docs/SPEC.md`,
-online https://github.com/ericorahmad1/eric-bot-discord/blob/main/docs/SPEC.md), the single source of truth for scope; read the relevant section
-before writing code. Kazawa's phases are K1–K3 in SPEC §15; plan changes are
-recorded in SPEC §19 there.
+and modules with its sister bot Eric Bot. The plan for this bot is `docs/SPEC.md`
+(Indonesian), the single source of truth for Kazawa's scope; read the relevant
+section before writing code. Phases are K1–K3 in SPEC §15; plan changes are
+recorded in SPEC §19. Eric Bot has its own SPEC in the eric-bot repository: a
+Kazawa-only decision never goes there. Shared-code changes are recorded in the
+SPEC of the bot that asked for them (SPEC §17.5).
 
 ## Commands
 

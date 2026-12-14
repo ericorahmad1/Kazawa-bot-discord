@@ -27,9 +27,8 @@ setelah 15 detik.
 ## Menyapa bot
 
 Mention bot tanpa teks, cukup `@Kazawa Bot`, dan bot membalas sapaan sesuai
-waktu (pagi, siang, sore, atau malam WIB). Kalau kamu menulis pertanyaan
-setelah mention, misalnya `@Kazawa Bot apa kabar?`, AI yang menjawab (lihat
-bagian **AI**).
+waktu (pagi, siang, sore, atau malam WIB). Kazawa Bot tidak punya fitur AI,
+jadi mention dengan teks yang bukan nama perintah juga dibalas sapaan.
 Bot menyebut dirinya **saya** dan memanggil semua orang dengan nama
 tampilannya.
 
@@ -257,37 +256,6 @@ Aturan:
   diputar, bot masuk lagi ke voice channel yang sama dan **melanjutkan lagu
   dari posisi terakhir**, lalu antreannya. Ini hanya terjadi kalau masih ada
   orang di voice channel itu.
-
-## AI
-
-Bot bisa menjawab pertanyaan dan meringkas obrolan dengan AI (Google Gemini).
-
-| Cara | Fungsi |
-|---|---|
-| `/ask pertanyaan` atau `!tanya pertanyaan` | Tanya apa saja |
-| `@Kazawa Bot pertanyaan` | Sama dengan `/ask` |
-| Balas (reply) jawaban bot | Pertanyaan lanjutan |
-| `/summary` atau `!ringkas` (mod ke atas) | Ringkas sampai 50 pesan terakhir di channel ini |
-| `/forget` (mod ke atas) | Hapus ingatan AI di channel ini (mode `short`) |
-
-- Bawaan, bot **tidak menyimpan percakapan** (mode `stateless`): setiap
-  pertanyaan dijawab tanpa ingatan obrolan sebelumnya, kecuali kamu membalas
-  (reply) jawaban bot.
-- Server bisa memakai mode `short` (bot mengingat sekitar 10 pesan terakhir
-  per channel, dihapus otomatis setelah 24 jam) atau `off` (AI mati).
-  Pengaturan mode untuk admin menyusul.
-- Setiap member bisa bertanya **20 kali per hari**, dan satu server **300
-  kali per hari** (reset pukul 00.00 WIB). Jeda antar pertanyaan 30 detik
-  (10 detik di mode `short`). Kalau AI sedang gangguan, jatahmu tidak
-  berkurang.
-- Kalau `@Kazawa Bot` diikuti nama perintah (misalnya `@Kazawa Bot help`), yang
-  dijalankan perintahnya, bukan AI.
-- Jawaban AI tidak pernah mem-ping siapa pun.
-- **Privasi:** pertanyaan, ingatan channel, dan obrolan yang diringkas
-  dikirim ke Google Gemini. Pada **free tier** Gemini, Google dapat memakai
-  isinya untuk meningkatkan produknya. Jangan menulis data pribadi atau
-  rahasia ke AI.
-- AI bisa salah. Periksa lagi jawaban yang penting.
 
 ## Pengingat
 
